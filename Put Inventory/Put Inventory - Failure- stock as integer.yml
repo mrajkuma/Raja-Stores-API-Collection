@@ -1,0 +1,93 @@
+info:
+  name: "Put Inventory : Failure: stock as integer"
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{baseURL}}/store/inventory/e9da00da-84e7-4329-a020-6f69a903bb26"
+  body:
+    type: json
+    data: " {\r
+
+      \            \"category\": \"Fruits\",\r
+
+      \            \"expiryDate\": \"2027-02-05\",\r
+
+      \            \"name\": \"Tomato\",\r
+
+      \            \"price\": 1.2,\r
+
+      \            \"stock\": \"45\",\r
+
+      \            \"supplier\": \"Golda Farms Ltd\",\r
+
+      \            \"unit\": \"kg\"\r
+
+      \        }"
+  auth:
+    type: bearer
+    token: my-secret-token
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Put Inventory : Success : Code should be 200\", function () {\r
+
+        \  expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        var data1 = {\r
+
+        \r
+
+        \  \"description\": \"\",\r
+
+        \  \"type\": \"object\",\r
+
+        \  \"properties\": {\r
+
+        \    \"message\": {\r
+
+        \      \"type\": \"string\",\r
+
+        \      \"minLength\": 1\r
+
+        \    }\r
+
+        \  },\r
+
+        \  \"required\": [\r
+
+        \    \"message\"\r
+
+        \  ]\r
+
+        }\r
+
+        \r
+
+        test('Put Inventory: Success : Checking Json Schema', () => {\r
+
+        \  pm.response.to.have.jsonSchema(data1);\r
+
+        });\r
+
+        \r
+
+        test('Put Inventory: Success : Checking message', () => {\r
+
+        \    const responseJson = res.getBody();\r
+
+        \    expect(responseJson.message).to.eql('Product updated successfully');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

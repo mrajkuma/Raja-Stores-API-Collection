@@ -1,0 +1,38 @@
+info:
+  name: Post Inventory - Duplicate ID
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseURL}}/store/inventory"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"id\": \"{{productID}}\",\r
+
+      \  \"name\": \"Oranges\",\r
+
+      \  \"category\": \"Fruits\",\r
+
+      \  \"unit\": \"kg\",\r
+
+      \  \"price\": 1.2,\r
+
+      \  \"stock\": {{$randomInt}},\r
+
+      \  \"expiryDate\": \"2026-02-05\",\r
+
+      \  \"supplier\": \"Tropical Farms Ltd\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: my-secret-token
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

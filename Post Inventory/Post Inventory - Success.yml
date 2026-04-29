@@ -1,0 +1,89 @@
+info:
+  name: Post Inventory - Success
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseURL}}/store/inventory"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"id\": \"{{productID}}\",\r
+
+      \  \"name\": \"{{product}}\",\r
+
+      \  \"category\": \"Fruits\",\r
+
+      \  \"unit\": \"kg\",\r
+
+      \  \"price\": 1.2,\r
+
+      \  \"stock\": {{$randomInt}},\r
+
+      \  \"expiryDate\": \"{{randomDate}}\",\r
+
+      \  \"supplier\": \"Michael Farms Ltd\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: my-secret-token
+
+runtime:
+  scripts:
+    - type: before-request
+      code: "// This line swaps the {{vars}} for their real values\r
+
+        const replacedBody = bru.interpolate(req.getBody().raw);\r
+
+        \r
+
+        try {\r
+
+        \    const requestBody = JSON.parse(replacedBody);\r
+
+        \    bru.setEnvVar(\"productID\", requestBody.id);\r
+
+        \    bru.setEnvVar(\"product\", requestBody.name);\r
+
+        } catch (e) {\r
+
+        \    console.error(\"Parsing failed. Check if your variables contain valid JSON strings.\");\r
+
+        }\r
+
+        \r
+
+        const moment = require('moment');\r
+
+        \r
+
+        // Generate a past and future date using dynamic pm variables \r
+
+        let futureDate = bru.interpolate('{{$randomDateFuture}}'),\r
+
+        \    pastDate = bru.interpolate('{{$randomDatePast}}')\r
+
+        \r
+
+        // Use moment to output the right format\r
+
+        futureDate = moment(futureDate).format((\"YYYY-MM-DD\"))\r
+
+        pastDate = moment(pastDate).format((\"YYYY-MM-DD\"))\r
+
+        // Save to a Postman variable\r
+
+        bru.setEnvVar(\"randomDate\", futureDate);\r
+
+        console.log(futureDate)\r
+
+        console.log(pastDate)"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

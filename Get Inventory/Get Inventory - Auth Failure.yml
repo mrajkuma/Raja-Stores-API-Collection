@@ -1,0 +1,75 @@
+info:
+  name: "Get Inventory : Auth Failure"
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseURL}}/template"
+  body:
+    type: text
+    data: ""
+  auth:
+    type: bearer
+    token: ""
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Get Inventory : Auth Failure : Code should be 401\", function () {\r
+
+        \  expect(res.getStatus()).to.equal(401);\r
+
+        });\r
+
+        \r
+
+        var data1 = {\r
+
+        \   \"description\": \"\",\r
+
+        \  \"type\": \"object\",\r
+
+        \  \"properties\": {\r
+
+        \    \"message\": {\r
+
+        \      \"type\": \"string\",\r
+
+        \      \"minLength\": 1\r
+
+        \    }\r
+
+        \  },\r
+
+        \  \"required\": [\r
+
+        \    \"message\"\r
+
+        \  ]\r
+
+        }\r
+
+        \r
+
+        test('Get Inventory: Success : Checking Json Schema', () => {\r
+
+        \  pm.response.to.have.jsonSchema(data1);\r
+
+        });\r
+
+        \r
+
+        test('Get Inventory: Auth Failure : Checking message', () => {\r
+
+        \    const responseJson = res.getBody();\r
+
+        \    expect(responseJson.message).to.eql('Missing or invalid Authorization header');\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

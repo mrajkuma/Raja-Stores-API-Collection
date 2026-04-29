@@ -1,0 +1,207 @@
+info:
+  name: "Get Inventory : Success Copy"
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseURL}}/store"
+  body:
+    type: text
+    data: ""
+  auth:
+    type: bearer
+    token: my-secret-token
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"Get Inventory : Success : Code should be 200\", function () {\r
+
+        \  expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        var data1 = {\r
+
+        \  \"description\": \"\",\r
+
+        \  \"type\": \"object\",\r
+
+        \  \"properties\": {\r
+
+        \    \"storeName\": {\r
+
+        \      \"type\": \"string\",\r
+
+        \      \"minLength\": 1\r
+
+        \    },\r
+
+        \    \"lastUpdated\": {\r
+
+        \      \"type\": \"string\",\r
+
+        \      \"minLength\": 1\r
+
+        \    },\r
+
+        \    \"inventory\": {\r
+
+        \      \"type\": \"array\",\r
+
+        \      \"uniqueItems\": true,\r
+
+        \      \"minItems\": 1,\r
+
+        \      \"items\": {\r
+
+        \        \"required\": [\r
+
+        \          \"id\",\r
+
+        \          \"name\",\r
+
+        \          \"category\",\r
+
+        \          \"unit\",\r
+
+        \          \"price\",\r
+
+        \          \"stock\",\r
+
+        \  \r
+
+        \          \"supplier\"\r
+
+        \        ],\r
+
+        \        \"properties\": {\r
+
+        \          \"id\": {\r
+
+        \            \"type\": \"string\",\r
+
+        \            \"minLength\": 1\r
+
+        \          },\r
+
+        \          \"name\": {\r
+
+        \            \"type\": \"string\",\r
+
+        \            \"minLength\": 1\r
+
+        \          },\r
+
+        \          \"category\": {\r
+
+        \            \"type\": \"string\",\r
+
+        \            \"minLength\": 1\r
+
+        \          },\r
+
+        \          \"unit\": {\r
+
+        \            \"type\": \"string\",\r
+
+        \            \"minLength\": 1\r
+
+        \          },\r
+
+        \          \"price\": {\r
+
+        \            \"type\": \"number\"\r
+
+        \          },\r
+
+        \          \"stock\": {\r
+
+        \            \"type\": \"number\"\r
+
+        \          },\r
+
+        \          \"expiryDate\": {\r
+
+        \            \"type\": [\"string\",\"null\"],\r
+
+        \            \"minLength\": 1\r
+
+        \          },\r
+
+        \          \"supplier\": {\r
+
+        \            \"type\": \"string\",\r
+
+        \            \"minLength\": 1\r
+
+        \          }\r
+
+        \        }\r
+
+        \      }\r
+
+        \    }\r
+
+        \  },\r
+
+        \  \"required\": [\r
+
+        \    \"storeName\",\r
+
+        \    \"lastUpdated\",\r
+
+        \    \"inventory\"\r
+
+        \  ]\r
+
+        }\r
+
+        \r
+
+        test('Get Inventory: Success : Checking Json Schema', () => {\r
+
+        \  pm.response.to.have.jsonSchema(data1);\r
+
+        });\r
+
+        \r
+
+        test('Get Inventory: Success : Checking response content', () => {\r
+
+        // 1. Get the target ID from your environment\r
+
+        const expectedId = bru.getEnvVar(\"productID\").trim();\r
+
+        \r
+
+        // 2. Parse the response body\r
+
+        const responseData = res.getBody();\r
+
+        \r
+
+        // 3. Extract all IDs from the inventory array into a simple list\r
+
+        const inventoryIds = responseData.inventory.map(item => item.id);\r
+
+        console.log(\"Looking for:\", `'${bru.getEnvVar(\"productID\")}'`); \r
+
+        console.log(\"Is it in the list?\", inventoryIds.includes(bru.getEnvVar(\"productID\")));\r
+
+        console.log(\"My IDs look like this:\", inventoryIds);\r
+
+        expect(inventoryIds).to.include(expectedId);\r
+
+        \r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
